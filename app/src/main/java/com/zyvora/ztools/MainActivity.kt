@@ -94,7 +94,7 @@ fun SecurityPage() {
 @Composable
 fun NotesPage() {
     val context = androidx.compose.ui.platform.LocalContext.current
-    val prefs = remember { context.getSharedPreferences("ztools_notes", MODE_PRIVATE) }
+    val prefs = remember { context.getSharedPreferences("ztools_notes", android.content.Context.MODE_PRIVATE) }
     var note by remember { mutableStateOf(prefs.getString("note", "") ?: "") }
     var status by remember { mutableStateOf("") }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
